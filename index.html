@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c45e8">
+<title>KP Games — Play Free Online Games</title>
+<style>
+:root{--purple:#6c45e8;--ink:#202033;--muted:#6e6d80;--bg:#f7f6fc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(115deg,#6945e8,#9c58ee);color:white;padding:18px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:25px;letter-spacing:-1px}.logo span{color:#ffe36e}
+nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-weight:700;font-size:14px}
+.hero{max-width:1120px;margin:26px auto 18px;padding:0 18px}.hero-box{background:linear-gradient(120deg,#28204e,#5634b8);color:#fff;border-radius:24px;padding:30px 28px;position:relative;overflow:hidden}
+.hero-box:after{content:"🎮";position:absolute;font-size:110px;right:7%;top:15px;transform:rotate(12deg);opacity:.95}
+.hero h1{font-size:clamp(28px,5vw,43px);margin:0 0 8px;max-width:650px;letter-spacing:-1px}.hero p{margin:0 0 18px;color:#e5ddff;max-width:570px;line-height:1.5}
+.search{width:min(100%,480px);padding:13px 16px;border:0;border-radius:13px;font-size:15px;outline:3px solid transparent}.search:focus{outline-color:#ffdf6e}
+main{max-width:1120px;margin:auto;padding:0 18px 45px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{margin:0;font-size:22px}.section-head small{color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{border:0;border-radius:30px;background:#fff;padding:9px 15px;font-weight:750;color:#514d66;white-space:nowrap;cursor:pointer}.chip.active{background:#262044;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px}
+.game{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #29204b0b;cursor:pointer;transition:.18s;border:2px solid transparent}.game:hover{transform:translateY(-4px);box-shadow:0 10px 25px #29204b18}.game-art{height:122px;display:grid;place-items:center;font-size:58px}.game-info{padding:11px 12px 13px}.game-info strong{display:block;font-size:15px}.game-info small{color:var(--muted)}
+.tag{display:inline-block;background:#f0edff;color:#6847d7;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:800;margin-top:6px}
+footer{text-align:center;color:#77738a;padding:25px 15px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#171329d9;z-index:5;padding:16px;overflow:auto;align-items:center;justify-content:center}.modal.show{display:flex}.panel{background:#fff;border-radius:22px;width:min(100%,620px);padding:20px;position:relative;max-height:95vh;overflow:auto}.close{position:absolute;right:14px;top:12px;border:0;background:#f0eef7;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}.panel h2{margin:3px 45px 5px 0}.muted{color:var(--muted);font-size:14px}.playarea{margin-top:16px;background:#f5f2ff;border-radius:16px;padding:18px;min-height:220px;text-align:center}
+.btn{border:0;border-radius:12px;background:var(--purple);color:#fff;font-weight:800;padding:11px 16px;cursor:pointer;margin:5px}.btn.secondary{background:#ece8fb;color:#4b378f}
+#target{font-size:56px;border:0;background:transparent;cursor:pointer;padding:14px} .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:14px auto}.mem{aspect-ratio:1;border:0;border-radius:12px;background:#7655e9;color:white;font-size:26px;cursor:pointer}.mem.open{background:#fff;color:#292044;border:2px solid #ded6ff}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:300px;margin:14px auto}.ttt button{aspect-ratio:1;border:0;border-radius:12px;background:#fff;font-size:38px;font-weight:900;color:#6443d5}
+@media(max-width:520px){header{padding:15px 18px}.hero{margin-top:16px}.hero-box{padding:24px 20px}.hero-box:after{font-size:70px;right:4%;top:10px;opacity:.5}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-art{height:105px}}
+</style>
+</head>
+<body>
+<header><div class="logo">KP <span>GAMES</span> 🎮</div><nav><a href="#games">All Games</a><a href="#about">About</a></nav></header>
+<section class="hero"><div class="hero-box"><h1>Big fun. Small breaks. 🎉</h1><p>Jump into free mini-games right here. Pick a game, challenge yourself and have fun!</p><input id="search" class="search" placeholder="🔎 Search games..." aria-label="Search games"></div></section>
+<main id="games">
+<div class="section-head"><h2>Play your favourite games</h2><small id="count">6 games</small></div>
+<div class="filters" id="filters"><button class="chip active" data-cat="All">All games</button><button class="chip" data-cat="Arcade">Arcade</button><button class="chip" data-cat="Puzzle">Puzzle</button><button class="chip" data-cat="Classic">Classic</button></div>
+<div class="grid" id="grid">
+<article class="game" data-name="Tap Dash" data-cat="Arcade" data-game="tap"><div class="game-art" style="background:#ffe5a8">⚡</div><div class="game-info"><strong>Tap Dash</strong><small>Tap fast in 10 seconds</small><br><span class="tag">ARCADE</span></div></article>
+<article class="game" data-name="Memory Match" data-cat="Puzzle" data-game="memory"><div class="game-art" style="background:#d9f5e8">🧠</div><div class="game-info"><strong>Memory Match</strong><small>Find all matching pairs</small><br><span class="tag">PUZZLE</span></div></article>
+<article class="game" data-name="Tic Tac Toe" data-cat="Classic" data-game="ttt"><div class="game-art" style="background:#e8ddff">❎</div><div class="game-info"><strong>Tic Tac Toe</strong><small>Play X and O</small><br><span class="tag">CLASSIC</span></div></article>
+<article class="game" data-name="Number Guess" data-cat="Puzzle" data-game="guess"><div class="game-art" style="background:#ffdce5">🔢</div><div class="game-info"><strong>Number Guess</strong><small>Guess the secret number</small><br><span class="tag">PUZZLE</span></div></article>
+<article class="game" data-name="Rock Paper Scissors" data-cat="Classic" data-game="rps"><div class="game-art" style="background:#dceeff">✊</div><div class="game-info"><strong>Rock Paper Scissors</strong><small>Can you beat the computer?</small><br><span class="tag">CLASSIC</span></div></article>
+<article class="game" data-name="Color Click" data-cat="Arcade" data-game="color"><div class="game-art" style="background:#fff0bd">🌈</div><div class="game-info"><strong>Color Click</strong><small>Click the named colour</small><br><span class="tag">ARCADE</span></div></article>
+</div>
+<section id="about" style="margin-top:38px"><h2>Welcome to KP Games</h2><p class="muted">A small independent gaming hub. More original games coming soon!</p></section>
+</main>
+<footer>© 2026 KP Games · Made for fun ❤️ · Free browser games</footer>
+<div class="modal" id="modal"><div class="panel"><button class="close" id="close" aria-label="Close">×</button><h2 id="gameTitle">Game</h2><div class="muted" id="gameDesc"></div><div class="playarea" id="playarea"></div></div></div>
+<script>
+const modal=document.getElementById('modal'),area=document.getElementById('playarea');let timer=null;
+function openGame(type,title){clearInterval(timer);document.getElementById('gameTitle').textContent=title;modal.classList.add('show');area.innerHTML='';
+if(type==='tap'){let score=0,left=10;area.innerHTML=`<p>Tap the button as many times as you can!</p><h2 id="left">10</h2><button class="btn" id="start">Start game</button><h3>Score: <span id="score">0</span></h3>`;document.getElementById('start').onclick=()=>{score=0;left=10;document.getElementById('score').textContent=0;document.getElementById('start').textContent='TAP ME!';document.getElementById('start').onclick=()=>{score++;document.getElementById('score').textContent=score};timer=setInterval(()=>{left--;document.getElementById('left').textContent=left;if(left<=0){clearInterval(timer);document.getElementById('start').disabled=true;document.getElementById('start').textContent='Time up!';}},1000)}}
+if(type==='memory'){let icons=['🐸','🍉','🚀','🐼','🍓','⚽','🐸','🍉','🚀','🐼','🍓','⚽'].sort(()=>Math.random()-.5),opened=[],matched=[];area.innerHTML='<p>Match all 6 pairs.</p><div class="memory-grid" id="mg"></div><p id="mstatus">Moves: 0</p>';let moves=0;icons.forEach((v,i)=>{let b=document.createElement('button');b.className='mem';b.textContent='?';b.onclick=()=>{if(opened.length===2||matched.includes(i)||opened.includes(i))return;b.textContent=v;b.classList.add('open');opened.push(i);if(opened.length===2){moves++;document.getElementById('mstatus').textContent='Moves: '+moves;if(icons[opened[0]]===icons[opened[1]]){matched.push(...opened);opened=[];if(matched.length===12)document.getElementById('mstatus').textContent='You won in '+moves+' moves! 🎉'}else{let pair=[...opened];setTimeout(()=>{pair.forEach(n=>{let el=document.querySelectorAll('.mem')[n];if(el){el.textContent='?';el.classList.remove('open')}});},650);}}};document.getElementById('mg').appendChild(b)})}
+if(type==='ttt'){let cells=Array(9).fill(''),turn='X';area.innerHTML='<p id="turn">X goes first</p><div class="ttt" id="board"></div><button class="btn secondary" id="again">Restart</button>';const draw=()=>{let board=document.getElementById('board');board.innerHTML='';cells.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{if(v||winner())return;cells[i]=turn;turn=turn==='X'?'O':'X';draw();document.getElementById('turn').textContent=winner()|| (cells.every(Boolean)?'It is a draw!':' '+turn+' goes next')};board.appendChild(b)})};const winner=()=>{for(let [a,b,c] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(cells[a]&&cells[a]===cells[b]&&cells[a]===cells[c])return cells[a]+' wins! 🎉';return ''};document.getElementById('again').onclick=()=>{cells=Array(9).fill('');turn='X';draw();document.getElementById('turn').textContent='X goes first'};draw()}
+if(type==='guess'){let secret=Math.floor(Math.random()*20)+1,tries=0;area.innerHTML='<p>I'm thinking of a number from 1 to 20.</p><input id="guess" type="number" min="1" max="20" style="padding:12px;border:1px solid #ccc;border-radius:10px;width:110px"><button class="btn" id="submitGuess">Guess</button><p id="hint">You have unlimited tries. Good luck!</p>';document.getElementById('submitGuess').onclick=()=>{let n=Number(document.getElementById('guess').value);tries++;document.getElementById('hint').textContent=!n?'Enter a number!':n===secret?'Correct! You got it in '+tries+' tries 🎉':n<secret?'Too low — try higher!':'Too high — try lower!'}}
+if(type==='rps'){area.innerHTML='<p>Choose your move:</p><div id="choices"></div><h3 id="rresult">Ready?</h3>';[['Rock','✊'],['Paper','✋'],['Scissors','✌️']].forEach(([n,e])=>{let b=document.createElement('button');b.className='btn secondary';b.textContent=e+' '+n;b.onclick=()=>{let c=['Rock','Paper','Scissors'][Math.floor(Math.random()*3)],res=n===c?'Draw!':((n==='Rock'&&c==='Scissors')||(n==='Paper'&&c==='Rock')||(n==='Scissors'&&c==='Paper'))?'You win! 🎉':'Computer wins!';document.getElementById('rresult').textContent='You: '+n+' · Computer: '+c+' — '+res};document.getElementById('choices').appendChild(b)})}
+if(type==='color'){let colors=[['RED','#ef476f'],['BLUE','#3988e8'],['GREEN','#25a56a'],['YELLOW','#e9b800']];let target=colors[Math.floor(Math.random()*4)];area.innerHTML='<p>Tap the colour name shown below:</p><h2 id="targetName">'+target[0]+'</h2><div id="colorBtns"></div><p id="colorResult">Ready?</p>';colors.sort(()=>Math.random()-.5).forEach(([n,c])=>{let b=document.createElement('button');b.style.cssText=`background:${c};width:65px;height:55px;border:0;border-radius:12px;margin:5px;cursor:pointer`;b.onclick=()=>{document.getElementById('colorResult').textContent=n===target[0]?'Correct! 🌟':'Try again!';};document.getElementById('colorBtns').appendChild(b)})}
+}
+document.querySelectorAll('.game').forEach(card=>card.onclick=()=>openGame(card.dataset.game,card.dataset.name));
+document.getElementById('close').onclick=()=>{modal.classList.remove('show');clearInterval(timer)};
+modal.onclick=e=>{if(e.target===modal){modal.classList.remove('show');clearInterval(timer)}};
+document.getElementById('search').addEventListener('input',e=>filter());
+let category='All';document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelector('.chip.active').classList.remove('active');b.classList.add('active');category=b.dataset.cat;filter()});
+function filter(){let q=document.getElementById('search').value.toLowerCase(),shown=0;document.querySelectorAll('.game').forEach(c=>{let ok=c.dataset.name.toLowerCase().includes(q)&&(category==='All'||c.dataset.cat===category);c.style.display=ok?'':'none';if(ok)shown++});document.getElementById('count').textContent=shown+' games'}
+</script>
+</body></html>
